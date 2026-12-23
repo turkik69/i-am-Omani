@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png?v=30" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="/styles.css?v=28" />
   <link rel="stylesheet" href="/approval-flow.css" />
   <link rel="stylesheet" href="/progression-ui.css?v=66" />
@@ -39,40 +39,41 @@
     <section id="hostCreateScreen" class="screen compact-screen"><div class="panel glow-panel"><button class="back" data-go="home">→ رجوع</button><div class="panel-icon">✦</div><h2>أنشئ مسابقة</h2><p>صمم مسابقتك الخاصة واختر الولاية والمجلس ثم ابدأ التحدي.</p><label>اسم المسابقة</label><input id="quizTitle" maxlength="28" placeholder="مثال: تحدي عُمان" value="تحدي الأبطال" /><button id="createRoomBtn" class="primary-btn"><span>▶</span> ابدأ الإعداد</button></div></section>
     <section id="joinScreen" class="screen compact-screen"><div class="panel glow-panel"><button class="back" data-go="home">→ رجوع</button><div class="panel-icon">♢</div><h2>انضم للمسابقة</h2><p>أدخل رمز الغرفة واختر شخصيتك العُمانية. يظهر لقبك من ملفك الشخصي.</p><label>رمز المسابقة</label><input id="joinCode" class="code-input" inputmode="numeric" maxlength="6" placeholder="000000" /><label>اختر شخصيتك</label><div id="avatars" class="avatars"><button class="avatar selected" data-character="OM1" aria-label="عُماني بالمصر" aria-pressed="true"><span class="omani-portrait portrait-0"></span><small>عُماني بالمصر</small></button><button class="avatar" data-character="OM2" aria-label="عُماني بالكُمّة" aria-pressed="false"><span class="omani-portrait portrait-1"></span><small>عُماني بالكُمّة</small></button><button class="avatar" data-character="OM3" aria-label="عُمانية بالزي المطرز" aria-pressed="false"><span class="omani-portrait portrait-2"></span><small>عُمانية بالزي المطرز</small></button><button class="avatar" data-character="OM4" aria-label="عُمانية بالعباءة" aria-pressed="false"><span class="omani-portrait portrait-3"></span><small>عُمانية بالعباءة</small></button><button class="avatar" data-character="OM5" aria-label="الجد العُماني" aria-pressed="false"><span class="omani-portrait portrait-4"></span><small>الجد العُماني</small></button><button class="avatar" data-character="OM6" aria-label="الطفل العُماني" aria-pressed="false"><span class="omani-portrait portrait-5"></span><small>الطفل العُماني</small></button><button class="avatar" data-character="OM7" aria-label="عُمانية بالزي التراثي" aria-pressed="false"><span class="omani-portrait portrait-6"></span><small>عُمانية بالزي التراثي</small></button></div><button id="joinRoomBtn" class="primary-btn cyan-btn"><span>⚔</span> ابدأ المنافسة</button></div></section>
     <section id="displayJoinScreen" class="screen compact-screen"><div class="panel glow-panel"><button class="back" data-go="home">→ رجوع</button><div class="panel-icon">▣</div><h2>شاشة العرض</h2><p>أدخل رمز الساحة لفتح العرض على التلفزيون أو البروجكتر.</p><input id="displayCode" class="code-input" inputmode="numeric" maxlength="6" placeholder="000000" /><button id="displayJoinBtn" class="primary-btn pink-btn">فتح شاشة العرض</button></div></section>
-    <section id="hostLobbyScreen" class="screen"><div class="game-head"><div><small>أنت المضيف والمشرف</small><h2 id="hostRoomTitle">المسابقة</h2></div><div class="room-code"><small>رمز الدخول</small><b id="hostCode">------</b><button id="copyCodeBtn">نسخ</button></div></div><div class="dashboard-grid"><div class="panel"><div class="section-title"><h3>👥 اللاعبون المقبولون</h3><span id="hostPlayersCount" class="pill">0</span></div><div id="hostPlayers" class="players-grid empty-state">بانتظار اللاعبين…</div></div><div class="panel"><div class="section-title"><h3>📚 أسئلة الإنترنت</h3><button id="toggleEditorBtn" class="mini-btn">تعديل</button></div><p class="muted">تُجلب أسئلة متجددة عند بدء المسابقة. يمكنك إضافة أسئلتك يدويًا إن أردت. <span id="questionCount" class="hidden">0</span></p><div id="questionEditor" class="question-editor hidden"><div id="questionCards"></div><button id="addQuestionBtn" class="secondary-btn">＋ إضافة سؤال</button><button id="saveQuestionsBtn" class="primary-btn small-btn">حفظ بنك الأسئلة</button></div><button id="startQuizBtn" class="primary-btn mega-btn">🎮 ابدأ المسابقة</button><button id="openDisplayBtn" class="secondary-btn">📺 فتح شاشة العرض</button></div></div></section>
+    <section id="hostLobbyScreen" class="screen"><div class="game-head"><div><small>أنت المضيف والمشرف</small><h2 id="hostRoomTitle">المسابقة</h2></div><div class="room-code"><small>رمز الدخول</small><b id="hostCode">------</b><button id="copyCodeBtn">نسخ</button><button id="whatsappInviteBtn" title="دعوة واتساب">واتساب</button><button id="copyInviteBtn" title="نسخ رابط الدعوة">رابط الدعوة</button></div></div><div class="dashboard-grid"><div class="panel"><div class="section-title"><h3>👥 اللاعبون المقبولون</h3><span id="hostPlayersCount" class="pill">0</span></div><div id="hostPlayers" class="players-grid empty-state">بانتظار اللاعبين…</div></div><div class="panel"><div class="section-title"><h3>📚 أسئلة الإنترنت</h3><button id="toggleEditorBtn" class="mini-btn">تعديل</button></div><p class="muted">تُجلب أسئلة متجددة عند بدء المسابقة. يمكنك إضافة أسئلتك يدويًا إن أردت. <span id="questionCount" class="hidden">0</span></p><div id="questionEditor" class="question-editor hidden"><div id="questionCards"></div><button id="addQuestionBtn" class="secondary-btn">＋ إضافة سؤال</button><button id="saveQuestionsBtn" class="primary-btn small-btn">حفظ بنك الأسئلة</button></div><button id="startQuizBtn" class="primary-btn mega-btn">🎮 ابدأ المسابقة</button><button id="openDisplayBtn" class="secondary-btn">📺 فتح شاشة العرض</button></div></div></section>
     <section id="playerLobbyScreen" class="screen compact-screen"><div class="panel lobby-player"><div id="myAvatar" class="big-avatar">🏰</div><div class="pulse-ring"></div><h2>تم قبولك في المجلس!</h2><p id="myName">جاهز للتحدي؟</p><div class="waiting"><span></span> بانتظار المضيف لبدء المسابقة</div><div class="room-code slim"><small>رمز الساحة</small><b id="playerCode">------</b></div><div id="playerLobbyList" class="mini-player-list"></div></div></section>
     <section id="questionScreen" class="screen game-screen"><div class="question-top"><div class="question-progress"><span id="qNumber">1</span>/<span id="qTotal">6</span></div><div id="category" class="category">سؤال من عُمان</div><div id="timer" class="timer"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"></circle><circle id="timerProgress" class="progress" cx="22" cy="22" r="18"></circle></svg><b id="timerText">15</b></div></div><div class="question-card"><small id="difficulty">متوسط</small><h2 id="questionText">السؤال هنا</h2></div><div id="answers" class="answers"></div><div class="answer-status"><span>أجاب <b id="answeredCount">0</b> من <b id="totalCount">0</b></span><div class="status-line"><i id="statusFill"></i></div></div><button id="hostRevealBtn" class="secondary-btn host-only hidden">إظهار الإجابة الآن</button></section>
     <section id="resultScreen" class="screen"><div class="result-hero"><span>✓ الإجابة الصحيحة</span><h2 id="correctAnswer">—</h2></div><div class="result-grid"><div class="panel"><h3>⚡ الأسرع</h3><div id="podium" class="podium"></div></div><div class="panel"><h3>🏆 الترتيب الحالي</h3><div id="leaderboard" class="leaderboard"></div></div></div><div class="host-controls host-only hidden"><button id="nextQuestionBtn" class="primary-btn">السؤال التالي ←</button><button id="finishQuizBtn" class="secondary-btn">إنهاء المسابقة</button></div><div class="player-wait">السؤال التالي يبدأ تلقائيًا خلال ثوانٍ… ⚡</div></section>
     <section id="finalScreen" class="screen"><div class="final-wrap"><div class="final-title"><h1>أبطال أنا عُماني</h1><p>النتائج النهائية</p></div><div id="finalPodium" class="final-podium"></div><div id="finalBoard" class="leaderboard final-board"></div><div class="host-controls host-only hidden"><button id="resetQuizBtn" class="primary-btn">منافسة جديدة</button></div><button class="secondary-btn" data-go="home">العودة للرئيسية</button></div></section>
     <section id="displayScreen" class="screen display-screen"><div class="display-head"><span class="logo3d small">ع</span><div><small id="displayTitle">أنا عُماني</small><b>I Am Omani — Quiz Arena</b></div><div class="room-code slim"><small>CODE</small><b id="displayRoomCode">------</b></div></div><div id="displayStage" class="display-stage"><div class="display-wait"><div class="floating-trophy" aria-label="برج الصحوة"></div><h1>استعدوا للتحدي!</h1><p>بانتظار بدء المسابقة</p><div id="displayPlayers" class="display-players"></div></div></div></section>
   </main><div id="toast" class="toast"></div>
-  <script src="/socket.io/socket.io.js"></script>
-  <script src="/oman-music.js?v=33"></script>
-  <script src="/game-sfx.js?v=40"></script>
-  <script src="/characters/omani-portrait-8.js?v=56"></script>
-  <script src="/characters/omani-portrait-9.js?v=56"></script>
-  <script src="/characters/omani-portrait-10.js?v=56"></script>
-  <script src="/characters/omani-portrait-11.js?v=56"></script>
-  <script src="/app.js?v=71"></script>
-  <script src="/oman-identity.js?v=45"></script>
-  <script src="/oman-audio-v2.js?v=62"></script>
-  <script src="/oman-villages.js?v=45"></script>
-  <script src="/quiz-levels.js?v=78"></script>
-  <script src="/approval-flow.js?v=78"></script>
-  <script src="/approval-sync.js?v=77"></script>
-  <script src="/village-directory-ui.js?v=1"></script>
-  <script src="/progression-ui.js?v=69"></script>
-  <script src="/online-practice.js?v=66"></script>
-  <script src="/card-motion.js?v=73"></script>
-  <script src="/game-catalog.js?v=73"></script>
-  <script src="/game-enhancements.js?v=73"></script>
+  <script defer src="/socket.io/socket.io.js"></script>
+  <script defer src="/oman-music.js?v=33"></script>
+  <script defer src="/game-sfx.js?v=40"></script>
+  <script defer src="/characters/omani-portrait-8.js?v=56"></script>
+  <script defer src="/characters/omani-portrait-9.js?v=56"></script>
+  <script defer src="/characters/omani-portrait-10.js?v=56"></script>
+  <script defer src="/characters/omani-portrait-11.js?v=56"></script>
+  <script defer src="/app.js?v=72"></script>
+  <script defer src="/invite-share.js?v=1"></script>
+  <script defer src="/oman-identity.js?v=45"></script>
+  <script defer src="/oman-audio-v2.js?v=62"></script>
+  <script defer src="/oman-villages.js?v=45"></script>
+  <script defer src="/quiz-levels.js?v=78"></script>
+  <script defer src="/approval-flow.js?v=78"></script>
+  <script defer src="/approval-sync.js?v=77"></script>
+  <script defer src="/village-directory-ui.js?v=1"></script>
+  <script defer src="/progression-ui.js?v=69"></script>
+  <script defer src="/online-practice.js?v=66"></script>
+  <script defer src="/card-motion.js?v=73"></script>
+  <script defer src="/game-catalog.js?v=73"></script>
+  <script defer src="/game-enhancements.js?v=74"></script>
 
-  <script src="/characters/heritage-mussar-khanjar.js?v=57"></script>
-  <script src="/characters/heritage-traditional-woman.js?v=57"></script>
-  <script src="/characters/heritage-palm-weaver.js?v=57"></script>
-  <script src="/omani-characters.js?v=57"></script>
-  <script src="/firebase-auth-ui.js?v=71"></script>
-  <link rel="stylesheet" href="/social-profile.css?v=68"><script src="/social-profile.js?v=69"></script>
-  <script src="/uno.js?v=73"></script>
-  <script src="/card-games.js?v=73"></script>
+  <script defer src="/characters/heritage-mussar-khanjar.js?v=57"></script>
+  <script defer src="/characters/heritage-traditional-woman.js?v=57"></script>
+  <script defer src="/characters/heritage-palm-weaver.js?v=57"></script>
+  <script defer src="/omani-characters.js?v=57"></script>
+  <script defer src="/firebase-auth-ui.js?v=71"></script>
+  <link rel="stylesheet" href="/social-profile.css?v=68"><script defer src="/social-profile.js?v=69"></script>
+  <script defer src="/uno.js?v=73"></script>
+  <script defer src="/card-games.js?v=73"></script>
 </body></html>

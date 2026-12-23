@@ -1,21 +1,30 @@
-const CACHE = 'iam-omani-v78';
+const CACHE = 'iam-omani-v79';
+// Lean shell precache only: heavy media (music, character sheets, landmark
+// photos) is runtime-cached on first use instead of blocking first install.
 const CORE = [
-  '/', '/index.html', '/styles.css?v=28', '/app.js?v=71',
+  '/', '/index.html', '/styles.css?v=28', '/app.js?v=72', '/invite-share.js?v=1',
   '/manifest.json?v=30', '/icon-180.png?v=30', '/icon-192.png?v=30',
-  '/icon-512.png?v=30', '/oman-premium.css?v=6',
-  '/oman-home-v2.css?v=30', '/oman-reference-v29.css?v=45',
-  '/oman-night-scene.webp?v=29', '/landmarks/sahwa.webp?v=75', '/landmarks/municipality.webp?v=75', '/landmarks/opera.webp?v=75', '/landmarks/riyam.webp?v=75',
-  '/oman-identity.js?v=75', '/oman-music.js?v=33', '/oman-audio-v2.js?v=75',
-  '/omani-traditional-loop.mp3?v=35',
-  '/oman-villages.js?v=45', '/approval-flow.css', '/quiz-levels.js?v=78', '/approval-flow.js?v=78', '/approval-sync.js?v=77',
-  '/village-directory-ui.js?v=1', '/progression-ui.js?v=69', '/progression-ui.css?v=66',
-  '/online-practice.js?v=66', '/online-practice.css?v=66', '/card-motion.js?v=73', '/game-catalog.js?v=73', '/game-catalog.css?v=52', '/game-sfx.js?v=40', '/game-enhancements.js?v=73', '/uno.js?v=73', '/uno.css?v=45', '/card-games.js?v=73', '/card-games.css?v=49',
-  '/omani-characters.css?v=57', '/omani-characters.js?v=76',
-  '/characters/heritage-mussar-khanjar.js?v=57', '/characters/heritage-traditional-woman.js?v=57', '/characters/heritage-palm-weaver.js?v=57',
-  '/characters/omani-portrait-8.js?v=56', '/characters/omani-portrait-9.js?v=56', '/characters/omani-portrait-10.js?v=56', '/characters/omani-portrait-11.js?v=56', '/omani-characters-ref.b64?v=38',
-  '/omani-characters.png?v=40', '/omani-heritage-characters.png?v=40',
-  '/omani-traditional.mp3?v=75',
-  '/baloot-icon.svg?v=37', '/uno-icon.svg?v=72', '/uno-premium.css?v=72', '/baloot-table-v2.css?v=72', '/firebase-auth-ui.css?v=32', '/firebase-auth-ui.js?v=74', '/social-profile.js?v=69', '/social-profile.css?v=68'
+  '/oman-premium.css?v=6', '/oman-home-v2.css?v=28',
+  '/oman-reference-v29.css?v=45', '/oman-identity.js?v=45',
+  '/oman-music.js?v=33', '/oman-audio-v2.js?v=62',
+  '/oman-villages.js?v=45', '/approval-flow.css', '/quiz-levels.js?v=78',
+  '/approval-flow.js?v=78', '/approval-sync.js?v=77',
+  '/village-directory-ui.js?v=1', '/progression-ui.js?v=69',
+  '/progression-ui.css?v=66', '/online-practice.js?v=66',
+  '/online-practice.css?v=66', '/card-motion.js?v=73',
+  '/game-catalog.js?v=73', '/game-catalog.css?v=52', '/game-sfx.js?v=40',
+  '/game-enhancements.js?v=74', '/uno.js?v=73', '/uno.css?v=45',
+  '/card-games.js?v=73', '/card-games.css?v=49',
+  '/omani-characters.css?v=57', '/omani-characters.js?v=57',
+  '/characters/heritage-mussar-khanjar.js?v=57',
+  '/characters/heritage-traditional-woman.js?v=57',
+  '/characters/heritage-palm-weaver.js?v=57',
+  '/characters/omani-portrait-8.js?v=56', '/characters/omani-portrait-9.js?v=56',
+  '/characters/omani-portrait-10.js?v=56', '/characters/omani-portrait-11.js?v=56',
+  '/baloot-icon.svg?v=37', '/uno-icon.svg?v=72', '/uno-premium.css?v=72',
+  '/baloot-table-v2.css?v=72', '/firebase-auth-ui.css?v=32',
+  '/firebase-auth-ui.js?v=71', '/social-profile.js?v=69',
+  '/social-profile.css?v=68'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)));

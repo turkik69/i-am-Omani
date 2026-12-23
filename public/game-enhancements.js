@@ -13,7 +13,7 @@
   document.addEventListener('click',e=>{const sound=e.target.closest?.('#soundBtn');if(sound){setTimeout(()=>{enabled=sound.textContent!=='🔇';if(enabled)ensure()},0);return}if(e.target.closest?.('.baloot-card'))SFX.card();else if(e.target.closest?.('[data-baloot-entry]'))SFX.select();else if(e.target.closest?.('.baloot-btn'))SFX.ui();else if(e.target.closest?.('#answers .answer-btn'))SFX.answer()},true);
 
   let lastHand=false,lastTurn=false,lastRound='';
-  const scanBaloot=()=>{const hand=$('.baloot-hand');if(hand&&!lastHand)lastHand=trueif(!hand)lastHand=false;const turn=$$('.baloot-wait').find(x=>/دورك الآن/.test(x.textContent||''));if(!!turn&&!lastTurn)SFX.turn();lastTurn=!!turn;const round=$('#balootBody h3')?.textContent||'';if(/انتهت الجولة/.test(round)&&round!==lastRound){lastRound=round;SFX.win()}};
+  const scanBaloot=()=>{const hand=$('.baloot-hand');if(hand&&!lastHand)lastHand=true;if(!hand)lastHand=false;const turn=$$('.baloot-wait').find(x=>/دورك الآن/.test(x.textContent||''));if(!!turn&&!lastTurn)SFX.turn();lastTurn=!!turn;const round=$('#balootBody h3')?.textContent||'';if(/انتهت الجولة/.test(round)&&round!==lastRound){lastRound=round;SFX.win()}};
   new MutationObserver(scanBaloot).observe(document.documentElement,{subtree:true,childList:true,characterData:true});
 
   let lastTick='';
