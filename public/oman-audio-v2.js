@@ -12,7 +12,7 @@
   let audioContext = null;
   let musicGain = null;
   // Keep the soundtrack modest during questions, but a little louder than before.
-  const backgroundLevel = () => document.querySelector('.screen.active')?.id === 'questionScreen' ? .0045 : .012;
+  const backgroundLevel = () => document.querySelector('.screen.active')?.id === 'questionScreen' ? .07 : .22;
 
   function connectQuietAudio() {
     if (musicGain) return;
@@ -47,7 +47,7 @@
   function updateButton() {
     if (!button) return;
     const playing = !audio.paused;
-    button.textContent = playing ? '🎵' : '♫';
+    button.textContent = playing ? '🎵' : '🔇'; button.style.opacity = playing ? '1' : '.55';
     button.classList.toggle('music-on', playing);
     button.title = playing ? 'إيقاف الموسيقى العُمانية' : 'تشغيل الموسيقى العُمانية';
     button.setAttribute('aria-label', button.title);
@@ -67,13 +67,9 @@
     connectQuietAudio();
     if (audioContext?.state === 'suspended') audioContext.resume().catch(error => console.warn('Omani music resume:', error));
     updateVolume();
-    if (!musicGain && audio.volume > backgroundLevel() * 2) {
-      notify('تعذر خفض صوت الموسيقى على هذا الجهاز.');
-      return;
-    }
     const version = ++playVersion;
     playPending = true;
-    audio.play().then(() => {
+    const start = () => audio.play().then(() => {
       playPending = false;
       if (version !== playVersion || !active || document.hidden || !enabled) stop(false);
       updateButton();
@@ -84,6 +80,9 @@
       updateButton();
       notify('تعذر تشغيل الموسيقى. اضغط زر ♫ للمحاولة مجددًا.');
     });
+    if (audioContext && audioContext.state === 'suspended') {
+      audioContext.resume().then(start).catch(() => start());
+    } else start();
   }
 
   function stop(reset=true) {

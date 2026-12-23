@@ -1,12 +1,12 @@
-const CACHE = 'iam-omani-v79';
+const CACHE = 'iam-omani-v80';
 // Lean shell precache only: heavy media (music, character sheets, landmark
 // photos) is runtime-cached on first use instead of blocking first install.
 const CORE = [
-  '/', '/index.html', '/styles.css?v=28', '/app.js?v=72', '/invite-share.js?v=1',
+  '/', '/index.html', '/styles.css?v=28', '/app.js?v=72', '/invite-share.js?v=2',
   '/manifest.json?v=30', '/icon-180.png?v=30', '/icon-192.png?v=30',
   '/oman-premium.css?v=6', '/oman-home-v2.css?v=28',
   '/oman-reference-v29.css?v=45', '/oman-identity.js?v=45',
-  '/oman-music.js?v=33', '/oman-audio-v2.js?v=62',
+  '/oman-music.js?v=33', '/oman-audio-v2.js?v=63',
   '/oman-villages.js?v=45', '/approval-flow.css', '/quiz-levels.js?v=78',
   '/approval-flow.js?v=78', '/approval-sync.js?v=77',
   '/village-directory-ui.js?v=1', '/progression-ui.js?v=69',
@@ -39,7 +39,8 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.origin !== self.location.origin ||
-      url.pathname.startsWith('/socket.io') || url.pathname.startsWith('/api/')) return;
+      url.pathname.startsWith('/socket.io') || url.pathname.startsWith('/api/') ||
+      event.request.headers.has('range') || /\.(mp3|m4a|mp4|wav|ogg)$/i.test(url.pathname)) return;
   if (event.request.mode === 'navigate') {
     event.respondWith((async () => {
       const refresh=fetch(event.request,{cache:'no-store'}).then(async response=>{

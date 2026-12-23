@@ -16,6 +16,24 @@
     t.classList.add('show');
     setTimeout(function () { t.classList.remove('show'); }, 2600);
   }
+  function genericText() {
+    return '🇴🇲 تعال نلعب «أنا عُماني»! مسابقات حية من ساحات الولايات ومجالس القرى:\n' + location.origin + '/';
+  }
+  var hwa = document.getElementById('homeWhatsappBtn');
+  if (hwa) hwa.addEventListener('click', function () {
+    var code = roomCode();
+    window.open('https://wa.me/?text=' + encodeURIComponent(code ? inviteText(code) : genericText()), '_blank');
+  });
+  var hcp = document.getElementById('homeCopyInviteBtn');
+  if (hcp) hcp.addEventListener('click', async function () {
+    var code = roomCode();
+    var text = code ? inviteText(code) : genericText();
+    if (navigator.share) {
+      try { await navigator.share({ title: 'أنا عُماني', text: text }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    try { await navigator.clipboard.writeText(text); toastMsg('تم نسخ رابط اللعبة'); }
+    catch (e) { toastMsg(location.origin + '/'); }
+  });
   var wa = document.getElementById('whatsappInviteBtn');
   if (wa) wa.addEventListener('click', function () {
     var code = roomCode();
