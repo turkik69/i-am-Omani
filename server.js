@@ -13,10 +13,24 @@ const app = express();
 // Render terminates HTTPS at its proxy; use the client IP for login throttling.
 app.set('trust proxy', 1);
 const server = http.createServer(app);
-const io = new Server(server, { transports: ['websocket', 'polling'] });
+const io = new Server(server, {
+  transports: ['websocket', 'polling'],
+  cors: { origin: ['https://i-am-omani.onrender.com', 'http://localhost:3000', 'http://127.0.0.1:3000'] },
+  maxHttpBufferSize: 100000
+});
 
+app.disable('x-powered-by');
+app.use((req, res, next) => {
+  res.set({
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+    'X-Frame-Options': 'SAMEORIGIN',
+    'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()'
+  });
+  next();
+});
 app.use(express.json({ limit: '1mb' }));
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname, 'public'), { dotfiles: 'deny', index: false }));
 
 // Public web configuration is served to the browser. Admin credentials stay on Render.
 const firebaseConfig = {
@@ -118,8 +132,14 @@ function saveStats() {
   catch (e) { console.error('stats save failed', e.message); }
 }
 
+const questionHits = new Map();
 app.get('/api/questions', async (req,res) => {
   res.set('Cache-Control','no-store');
+  const ip = req.ip || req.socket.remoteAddress || 'unknown';
+  const nowMs = Date.now();
+  const hits = (questionHits.get(ip) || []).filter(t => nowMs - t < 60000);
+  hits.push(nowMs); questionHits.set(ip, hits);
+  if (hits.length > 60) return res.status(429).json({error:'طلبات كثيرة. حاول بعد قليل.'});
   try {
     const category=String(req.query.category||'mixed').slice(0,25);
     const count=Math.min(12,Math.max(4,Number(req.query.count)||8));
@@ -211,8 +231,10 @@ app.put('/api/profile/progress', async (req,res) => {
     const number=value=>Math.min(10000000,Math.max(0,Math.floor(Number(value)||0)));
     const progress=Object.fromEntries(fields.map(field=>[field,number(input[field])]));
     progress.categories={};
-    for(const [name,value] of Object.entries(input.categories||{}).slice(0,30))
-      if(name.length<50&&value&&typeof value==='object')progress.categories[name]={correct:number(value.correct)};
+    for(const [name,value] of Object.entries(input.categories||{}).slice(0,30)){
+      const safeName=clean(name,49);
+      if(safeName&&value&&typeof value==='object')progress.categories[safeName]={correct:number(value.correct)};
+    }
     progress.daily=input.daily&&typeof input.daily==='object'?{
       date:String(input.daily.date||'').slice(0,10),games:number(input.daily.games),
       correct:number(input.daily.correct),fastest:number(input.daily.fastest),
@@ -744,7 +766,11 @@ app.get('/api/leaderboard', async (req,res)=>{
 app.get('/api/activity', (req,res)=>res.json(activityRanking()));
 app.get('/api/oman-locations', (req,res)=>res.json(OMAN_LOCATIONS));
 app.get('/api/active-councils', (req,res)=>res.json(activeCouncils()));
-app.get('*', (req,res)=>res.sendFile(path.join(__dirname,'public','index.html')));
+app.all('/api/*', (req,res)=>res.status(404).json({error:'not_found'}));
+app.get('*', (req,res)=>{
+  if (req.path.split('/').some(part => part.startsWith('.'))) return res.sendStatus(404);
+  res.sendFile(path.join(__dirname,'public','index.html'));
+});
 
 const PORT=process.env.PORT||3000;
 server.listen(PORT,'0.0.0.0',()=>console.log(`🇴🇲 I Am Omani running on ${PORT}`));
